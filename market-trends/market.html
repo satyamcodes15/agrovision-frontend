@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>market Trends</title>
+      <link rel="stylesheet" href="market.css"/>
+</head>
+
+<div class="crops-container">
+  <div class="crop-card">
+    <h3>Soybean</h3>
+    <p>Price: ₹5328</p>
+    <p>Updated: May 28, 2025</p>
+  </div>
+  <div class="crop-card">
+    <h3>Moong</h3>
+    <p>Price: ₹8768</p>
+    <p>Updated: May 28, 2025</p>
+  </div>
+  <div class="crop-card">
+    <h3>Urad</h3>
+    <p>Price: ₹7400</p>
+    <p>Updated: May 28, 2025</p>
+  </div>
+
+  <div class="crop-card">
+    <h3>Cotton</h3>
+    <p>Price: ₹7710</p>
+    <p>Updated: May 28, 2025</p>
+  </div>
+
+</div>
+
+
+<!-- Inside <head> keep styles same -->
+<body>
+  <h1>📊 Market Trends by Your Location</h1>
+
+  <p id="locationStatus">Detecting your location...</p>
+
+  <!-- Crop Filter -->
+  <label for="cropSelect">Filter by Crop:</label>
+  <select id="cropSelect" onchange="showPrices()">
+    <option value="">--All Crops--</option>
+    <option value="Wheat">Wheat</option>
+    <option value="Rice">Rice</option>
+    <option value="Maize">Maize</option>
+    <option value="Onion">Onion</option>
+    <option value="Tomato">Tomato</option>
+    <option value="Cotton">Cotton</option>
+  </select>
+
+
+  
+  <div id="priceTable"></div>
+
+  <script>
+    const prices = {
+      "Punjab": [
+        { crop: "Wheat", price: "₹2200", updated: "July 3, 2025" },
+        { crop: "Rice", price: "₹1850", updated: "July 3, 2025" },
+        { crop: "Maize", price: "₹1700", updated: "July 3, 2025" }
+      ],
+      "Madhya Pradesh": [
+        { crop: "Soybean", price: "₹4400", updated: "July 3, 2025" },
+        { crop: "Wheat", price: "₹2100", updated: "July 3, 2025" },
+        { crop: "Rice", price: "₹2000", updated: "July 3, 2025" },
+    // { "crop": "Soybean", "price": "₹5328", "updated": "May 28, 2025" },
+    { "crop": "Moong", "price": "₹8768", "updated": "May 28, 2025" },
+    { "crop": "Urad", "price": "₹7400", "updated": "May 28, 2025" },
+    { "crop": "Cotton (Medium Staple)", "price": "₹7710", "updated": "May 28, 2025" },
+    { "crop": "Cotton (Long Staple)", "price": "₹8110", "updated": "May 28, 2025" }
+      ],
+      "Maharashtra": [
+        { crop: "Onion", price: "₹1500", updated: "July 3, 2025" },
+        { crop: "Tomato", price: "₹1800", updated: "July 3, 2025" },
+        { crop: "Cotton", price: "₹6200", updated: "July 3, 2025" }
+      ]
+    };
+
+    let userState = "";
+
+    // Get user location and resolve to state name
+    async function getLocation() {
+      if (!navigator.geolocation) {
+        document.getElementById("locationStatus").innerText = "Geolocation not supported.";
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+
+        // 🔑 Replace with your OpenCage API key
+        const apiKey = "693e85c838d54ad39cf600a82f76f9b8";
+        const url = `https://api.opencagedata.com/geocode/v1/json?q=${lat}+${lon}&key=${apiKey}`;
+
+        const res = await fetch(url);
+        const data = await res.json();
+
+        userState = data.results[0].components.state;
+
+        if (prices[userState]) {
+          document.getElementById("locationStatus").innerText = `📍 Showing crop prices for: ${userState}`;
+          showPrices();
+        } else {
+          document.getElementById("locationStatus").innerText = `📍 State not supported: ${userState}`;
+        }
+      }, () => {
+        document.getElementById("locationStatus").innerText = "Location access denied.";
+      });
+    }
+
+    function showPrices() {
+      const tableDiv = document.getElementById("priceTable");
+      const crop = document.getElementById("cropSelect").value;
+
+      if (!userState || !prices[userState]) {
+        tableDiv.innerHTML = "<p>Prices not available for your state.</p>";
+        return;
+      }
+
+      let filtered = prices[userState];
+      if (crop) {
+        filtered = filtered.filter(item => item.crop === crop);
+      }
+
+      if (filtered.length === 0) {
+        tableDiv.innerHTML = "<p>No crop data found for selected filter.</p>";
+        return;
+      }
+
+      let html = `<table><tr><th>Crop</th><th>Price</th><th>Updated</th></tr>`;
+      filtered.forEach(item => {
+        html += `<tr><td>${item.crop}</td><td>${item.price}</td><td>${item.updated}</td></tr>`;
+      });
+      html += `</table>`;
+      tableDiv.innerHTML = html;
+    }
+
+    window.onload = getLocation;
+  </script>
+</body>
+
+</html>

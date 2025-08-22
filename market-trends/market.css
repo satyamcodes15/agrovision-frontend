@@ -1,0 +1,117 @@
+body {
+  margin: 100px;
+  font-family: Arial, sans-serif;
+  background-image: url("https://wallpaperaccess.com/full/1598226.jpg");  /* External image URL or local file */
+  background-size: cover;        /* Ensures the image covers the entire page */
+  background-position: center;   /* Centers the image */
+  background-repeat: no-repeat;  /* Prevents the image from repeating */
+  background-attachment: fixed;  /* Keeps the background image fixed as you scroll */
+  color: white;                  /* Changes the text color to white */
+}
+/* Existing body styles remain */
+body {
+  margin: 100px;
+  font-family: Arial, sans-serif;
+  background-image: url("https://wallpaperaccess.com/full/1598226.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: white;
+}
+
+/* Container for all crop cards */
+.crops-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;             /* Space between cards */
+  justify-content: center;
+  margin-top: 50px;
+}
+
+/* Individual crop card */
+.crop-card {
+  background: rgba(0, 0, 0, 0.6);  /* Semi-transparent dark background for readability */
+  border-radius: 12px;             /* Rounded corners */
+  padding: 20px;
+  width: 220px;                     /* Fixed width for uniformity */
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); /* Shadow for depth */
+  transition: transform 0.3s, box-shadow 0.3s; /* Hover effect */
+}
+
+/* Crop name */
+.crop-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.4em;
+  color: #FFD700;  /* Golden color for crop name */
+}
+
+/* Price and updated date */
+.crop-card p {
+  margin: 5px 0;
+  font-size: 1.1em;
+}
+
+/* Hover effect */
+.crop-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.7);
+}
+/* Table container for spacing */
+.table-container {
+  margin: 50px auto;
+  width: 90%;
+  overflow-x: auto; /* Allows horizontal scroll on small screens */
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(0, 0, 0, 0.6); /* Semi-transparent background */
+  color: white;
+  font-family: Arial, sans-serif;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Table headers */
+th {
+  background: rgba(255, 215, 0, 0.8); /* Golden header */
+  color: black;
+  padding: 12px 15px;
+  text-align: center;
+  font-size: 1.1em;
+}
+
+/* Table cells */
+td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Hover effect on rows */
+tr:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.02);
+  transition: all 0.3s ease;
+}
+
+/* Rounded corners for first and last headers */
+th:first-child {
+  border-top-left-radius: 10px;
+}
+th:last-child {
+  border-top-right-radius: 10px;
+}
+
+/* Responsive on small screens */
+@media (max-width: 768px) {
+  th, td {
+    padding: 10px 8px;
+    font-size: 0.9em;
+  }
+}

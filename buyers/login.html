@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vendor Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    </form>
+  </div>
+<div class="login-container">
+    <P> <h1>vendor login </h1></P>
+    <form id="loginForm">
+        <label >name:</label>
+        <input type="text" id="name" placeholder="name" required><br>
+
+         <!-- <label>email:</label> 
+         <input type="email" id="email" placeholder="Email" required><br><br>  -->
+
+        <label>password:</label>
+        <input type="password" id="password" placeholder="Password" required><br><br>
+        <button type="submit">Login</button>
+    </form> 
+
+
+<p>Not registered? <a href="signup.html">Signup Here</a></p>
+
+  </form>
+  </div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    // const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const res = await fetch("https://agro-backend-1-nn6k.onrender.com/api/buyers/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, password })
+    });
+
+    const data = await res.json();
+    if (res.ok) {
+        // Store farmer name or id for later use (optional)
+        // localStorage.setItem("farmerName", data.name);
+        window.location.href = "buyers.html";
+    } else {
+        alert(data.message);
+    }
+});
+</script>
+
+</body>
+</html>

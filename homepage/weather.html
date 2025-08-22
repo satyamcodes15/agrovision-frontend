@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather Forecast</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      background-image: url("https://wallpaperaccess.com/full/1540049.jpg"); /* change to your image if needed */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .container {
+      font-size: 30px;
+      padding: 20px;
+      /* background-color: rgba(0, 0, 0, 0.6); dark overlay for readability */
+      margin: 50px auto;
+      max-width: 600px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #00aaff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0077cc;
+    }
+
+    #forecast {
+      margin-top: 20px;
+      font-size: 16px;
+    }
+  </style>
+<body>
+
+  <header>
+    <h1>🌦️ Your Local Weather</h1>
+  </header>
+
+  <main class="container">
+    <p id="location">Detecting location...</p>
+    <p id="weatherData">Fetching weather data...</p>
+  </main>
+
+  <script src="weather.js"></script>
+</body>
+</html>

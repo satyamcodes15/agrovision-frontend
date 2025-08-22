@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vendors Dashboard • AgroVision</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root{
+      --card-bg: rgba(255,255,255,0.9);
+      --overlay: rgba(0,0,0,0.45);
+      --accent: #0a7abf;
+    }
+    body{
+      margin:0;
+      font-family: system-ui, Arial, sans-serif;
+      color:#111;
+      min-height:100vh;
+      background: url('https://wallpaperaccess.com/full/1598255.jpg') center/cover fixed no-repeat;
+    }
+    .backdrop{
+      min-height:100vh;
+      background: var(--overlay);
+      padding: 24px 16px 60px;
+    }
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      color:#fff; margin-bottom:16px;
+    }
+    header h1{ margin:0; font-size: clamp(20px, 3vw, 28px); }
+    .toolbar{
+      display:flex; gap:8px; flex-wrap:wrap;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding:10px; border-radius:12px;
+    }
+    .toolbar input, .toolbar select, .toolbar button{
+      border-radius:10px; border:1px solid #ddd; padding:10px 12px;
+      font-size:14px;
+    }
+    .toolbar button{ background: var(--accent); color:#fff; border:none; cursor:pointer; }
+    .panel{
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius:16px;
+      padding:14px;
+    }
+    .grid{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+    .card{
+      background: var(--card-bg);
+      border:1px solid #e6e6e6;
+      border-radius:14px;
+      padding:14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .card h3{ margin:0 0 6px; font-size:18px; }
+    .muted{ color:#555; font-size:14px; }
+    .price{ font-weight:700; color:#0b7ac0; }
+    .empty, .error, .loading{
+      color:#fff; text-align:center; padding:30px 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- <input type="text" id="searchInput" placeholder="Search crop..."> -->
+<div id="cropList"></div>
+
+    
+  <div class="backdrop">
+    <div class="wrap">
+      <header>
+        <h1>Vendors Dashboard</h1>
+        <div class="toolbar">
+          <input id="search" type="text" placeholder="Search crop / location / farmer" />
+          <select id="sort">
+            <option value="newest">Sort: Newest</option>
+            <option value="priceAsc">Price: Low → High</option>
+            <option value="priceDesc">Price: High → Low</option>
+            <option value="qtyDesc">Quantity: High → Low</option>
+          </select>
+          <button id="apply">Apply</button>
+          <button id="clear">Clear</button>
+          <button id="buy-btn">buy</button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div id="status" class="loading">Loading crops…</div>
+        <div id="grid" class="grid" hidden></div>
+      </section>
+    </div>
+  </div>
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const grid = document.getElementById("grid");
+  const status = document.getElementById("status");
+  const searchInput = document.getElementById("search");
+  const sortSelect = document.getElementById("sort");
+  const applyBtn = document.getElementById("apply");
+  const clearBtn = document.getElementById("clear");
+
+  let crops = [];
+
+  // -------------------- Fetch crops --------------------
+  async function fetchCrops() {
+    try {
+      const res = await fetch("https://agro-backend-1-nn6k.onrender.com/api/crops");
+      if (!res.ok) throw new Error("Failed to fetch crops");
+      crops = await res.json();
+      displayCrops(crops);
+    } catch (err) {
+      console.error(err);
+      status.innerHTML = `<p style="color:red;">Error loading crops</p>`;
+    }
+  }
+
+  // -------------------- Display crops --------------------
+  function displayCrops(cropsArray) {
+    if (cropsArray.length === 0) {
+      grid.innerHTML = `<p class="empty">No crops found.</p>`;
+      status.hidden = true;
+      grid.hidden = false;
+      return;
+    }
+
+    grid.innerHTML = "";
+    cropsArray.forEach(crop => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <h3>${crop.name}</h3>
+        <p class="muted">Farmer: ${crop.farmerName || "N/A"}</p>
+        <p class="muted">Quantity: ${crop.quantity} kg</p>
+        <p class="price">Price: ${crop.pricePerKg}/kg</p>
+        <button class="buy-btn">Buy</button>
+      `;
+
+      const buyBtn = div.querySelector(".buy-btn");
+      buyBtn.addEventListener("click", async () => {
+        const buyQuantity = parseInt(prompt(`Enter quantity to buy (Available: ${crop.quantity} kg)`));
+
+        if (!buyQuantity || buyQuantity <= 0) {
+          return alert("❌ Invalid quantity");
+        }
+
+        if (buyQuantity > crop.quantity) {
+          return alert(`❌ Only ${crop.quantity} kg available`);
+        }
+
+        try {
+          // POST to /api/buy
+          const res = await fetch("https://agro-backend-1-nn6k.onrender.com/api/buyers/buy", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ cropId: crop._id, buyQuantity })
+          });
+
+          const data = await res.json();
+
+          if (!res.ok) {
+            return alert(data.message || "❌ Error buying crop");
+          }
+
+          alert(`✅ Purchased ${buyQuantity} kg of ${crop.name}`);
+
+          // Update local quantity
+          crop.quantity -= buyQuantity;
+
+          const qtyParagraph = div.querySelector("p.muted:nth-of-type(2)");
+          if (crop.quantity > 0) {
+            qtyParagraph.textContent = `Quantity: ${crop.quantity} kg`;
+          } else {
+            div.remove();
+          }
+
+        } catch (err) {
+          console.error("Error buying crop:", err);
+          alert("❌ Server error");
+        }
+      });
+
+      grid.appendChild(div);
+    });
+
+    status.hidden = true;
+    grid.hidden = false;
+  }
+
+  // -------------------- Filter & Sort --------------------
+  function applyFilters() {
+    const searchValue = searchInput.value.toLowerCase();
+    let filtered = crops.filter(crop =>
+      crop.name.toLowerCase().includes(searchValue) ||
+      (crop.farmerName && crop.farmerName.toLowerCase().includes(searchValue))
+    );
+
+    const sortValue = sortSelect.value;
+    if (sortValue === "priceAsc") filtered.sort((a, b) => a.pricePerKg - b.pricePerKg);
+    else if (sortValue === "priceDesc") filtered.sort((a, b) => b.pricePerKg - a.pricePerKg);
+    else if (sortValue === "qtyDesc") filtered.sort((a, b) => b.quantity - a.quantity);
+
+    displayCrops(filtered);
+  }
+
+  applyBtn.addEventListener("click", applyFilters);
+  clearBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    sortSelect.value = "newest";
+    displayCrops(crops);
+  });
+  searchInput.addEventListener("input", applyFilters);
+
+  // -------------------- Initial fetch --------------------
+  await fetchCrops();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroVision - Agriculture Management</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+    }
+
+    body {
+      background: url('https://wallpaperaccess.com/full/1598244.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+    }
+
+    /* Overlay for readability */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(0,0,0,0.6);
+    }
+
+    header .logo {
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    header nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    header nav a:hover {
+      color: #413b08;
+    }
+
+    main.container {
+      flex: 1;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 50px;
+    }
+
+    main h1 {
+      font-size: 3rem;
+      font-weight: 600;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    }
+
+    main p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s forwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.2s; }
+    .card:nth-child(2) { animation-delay: 0.4s; }
+    .card:nth-child(3) { animation-delay: 0.6s; }
+    .card:nth-child(4) { animation-delay: 0.8s; }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+
+    .card img {
+      width: 80px;
+      margin-bottom: 15px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    .card p {
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .card .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #b3af9b;
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .card .btn:hover {
+      background: #fff;
+      color: #56ab2f;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      font-size: 0.9rem;
+    }
+
+    #weatherResult {
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      main h1 { font-size: 2rem; }
+      main p { font-size: 1rem; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">🌾 AgroVision</div>
+    <nav>
+      <a href="../farmers/login.html">Login as Farmer</a>
+      <a href="../buyers/login.html">Login as Vendor</a>
+      <a href="../homepage/contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <h1>Empowering Farmers, Connecting Buyers</h1>
+    <p>Get real-time weather updates, list your crops, and explore smart farming technologies.</p>
+
+    <div class="cards">
+
+      <!-- AI Farming Card -->
+      <div class="card">
+        <img src="https://img.icons8.com/color/96/000000/robot-2.png" alt="AI Farming"/>
+        <h3>AI Farming</h3>
+        <p>Discover modern AI tools for precision agriculture.</p>
+        <a href="../ai-farming/ai.html" class="btn">Explore</a>
+      </div>
+
+      <!-- Market Trends Card -->
+      <div class="card">
+       <img src="https://img.icons8.com/color/96/000000/line-chart--v1.png" alt="Market Trends"/>
+         <h3>Market Trends</h3>
+        <p>Check the latest crop prices and market insights.</p>
+        <a href="../market-trends/market.html" class="btn">View Trends</a>
+      </div>
+
+      <!-- Chat Card -->
+      <div class="card">
+        <img src="https://img.icons8.com/color/96/000000/chat.png" alt="Chat"/>
+        <h3>Farmers-Vendors Chat</h3>
+        <p>Connect instantly with buyers and sellers.</p>
+        <a href="../chat/chat.html" class="btn">Chat Now</a>
+      </div>
+
+      <!-- Weather Card -->
+      <div class="card">
+        <img src="https://img.icons8.com/color/96/000000/partly-cloudy-day.png" alt="Weather"/>
+        <h3>Weather Update</h3>
+        <p>Check current weather at your location.</p>
+       <!-- <button class="btn" onclick="getWeather()">Get Weather</button> -->
+        <!-- <div id="weatherResult"></div> -->
+         <a href="../homepage/weather.html" class="btn">weather updates</a>
+      
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <!-- <footer>
+    <p>&copy; 2025 AgroVision. All rights reserved.</p>
+    <p>Smart Agriculture | AI Farming | Crop Marketplace</p>
+  </footer> -->
+
+  <!-- Scripts -->
+  <script>
+    function getWeather() {
+      const apiKey = "c4e05cc14e47fa35f2194b5aceea6a4b"; // 🔑 Replace with OpenWeatherMap key
+      const output = document.getElementById("weatherResult");
+      output.innerHTML = "Detecting your location...";
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(success, error);
+      } else {
+        output.innerHTML = "Geolocation not supported by your browser.";
+      }
+
+      function success(position) {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`)
+          .then(res => res.json())
+          .then(data => {
+            const weather = data.weather[0].description;
+            const temp = data.main.temp;
+            const city = data.name;
+
+            output.innerHTML = `📍 <strong>${city}</strong><br>
+                                🌡️ Temperature: <strong>${temp}°C</strong><br>
+                                🌥️ Condition: <strong>${weather}</strong>`;
+          })
+          .catch(() => {
+            output.innerHTML = "Failed to fetch weather data.";
+          });
+      }
+
+      function error() {
+        output.innerHTML = "Unable to access your location.";
+      }
+    }
+  </script>
+
+<title>AgroVision - Reviews & About</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8fef8;
+    }
+
+    /* --- Reviews Section --- */
+    .reviews-section {
+      text-align: center;
+      padding: 50px 20px;
+      background-color: #e8f5e9;
+    }
+    .reviews-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #2d6a4f;
+    }
+    .reviews-section p {
+      font-size: 1rem;
+      color: #555;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+    .reviews-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .review-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      width: 300px;
+      text-align: left;
+      transition: transform 0.3s;
+    }
+    .review-card:hover {
+      transform: translateY(-5px);
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .review-header img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .review-name {
+      font-weight: bold;
+      color: #333;
+    }
+    .review-rating {
+      color: #ffb703;
+    }
+    .review-text {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    /* --- About Section --- */
+    .about-section {
+      background: white;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    .about-header {
+      color: #388e3c;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .about-section h2 {
+      font-size: 2.5rem;
+      margin: 10px 0;
+      color: #2d6a4f;
+    }
+    .about-section p {
+      max-width: 800px;
+      margin: 0 auto 30px;
+      color: #555;
+      line-height: 1.6;
+    }
+    .about-features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .feature-card {
+      background: #f9f9f9;
+      border-radius: 10px;
+      padding: 20px;
+      width: 280px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .feature-card img {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 15px;
+    }
+    .feature-card h4 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reviews Section -->
+  <section class="reviews-section">
+    <h2>What Our Users Say</h2>
+    <p>Real feedback from farmers and vendors using AgroVision to connect and grow their business.</p>
+    <div class="reviews-container">
+
+      <div class="review-card">
+        <div class="review-header">
+          <img src="https://i.pravatar.cc/50?img=3" alt="User">
+          <div>
+            <div class="review-name">Ravi Kumar</div>
+            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+          </div>
+        </div>
+        <div class="review-text">
+          AgroVision helped me sell my crops directly to buyers. No middlemen, better prices. Highly recommended!
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <img src="https://i.pravatar.cc/50?img=5" alt="User">
+          <div>
+            <div class="review-name">Priya Sharma</div>
+            <div class="review-rating">⭐⭐⭐⭐</div>
+          </div>
+        </div>
+        <div class="review-text">
+          Great platform! The crop price updates and vendor connections are very helpful for my farm business.
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <img src="https://i.pravatar.cc/50?img=7" alt="User">
+          <div>
+            <div class="review-name">Arun Patel</div>
+            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+          </div>
+        </div>
+        <div class="review-text">
+          Easy to use and very reliable. I can sell my produce anytime and anywhere. Thank you AgroVision!
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <div class="about-header">🌱 ABOUT</div>
+    <h2>Welcome to AgroVision</h2>
+    <p>
+      AgroVision is a free platform that empowers farmers to sell their produce directly to buyers — eliminating middlemen, with real-time farmers and buyers chat and ensuring better profits. 
+      India is home to one of the largest agricultural markets in the world, and we aim to create a unified space where farmers can connect with buyers across regions.
+    </p>
+    <div class="about-features">
+      <div class="feature-card">
+        <img src="https://img.icons8.com/color/96/farm.png" alt="Powering Agriculture">
+        <h4>Powering Indian Agriculture</h4>
+        <p>Bridging technology and tradition to empower every farmer.</p>
+        <a href="../ai-farming/ai.html">empower farming</a>
+      </div>
+      <div class="feature-card">
+        <img src="https://img.icons8.com/color/96/tractor.png" alt="AgriTech">
+        <h4>AgriTech for Growth</h4>
+        <p>Modern tools for smarter and sustainable farming.</p>
+        <a href="../homepage/morden.html" class="btn">see Now</a>
+      </div>
+      <div class="feature-card">
+        <h1>🛒</h1>
+        <h4>Buy & Sell Anytime</h4>
+        <p>India’s No.1 marketplace to connect farmers and buyers directly.</p>
+       <a href="../buyers/login.html">buy</a>  &
+      <a href="../farmers/login.html">sell</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 AgroVision. All rights reserved.</p>
+    <p>Smart Agriculture | AI Farming | Crop Marketplace</p>
+  </footer>
+
+</body>
+</html>

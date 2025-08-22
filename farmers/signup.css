@@ -1,0 +1,85 @@
+ Base styling
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: url('https://images.unsplash.com/photo-1600695793212-653d0f92e3f6') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+}
+
+
+.login-container, .signup-container {
+  background-color: rgba(255, 255, 255, 0.9);
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 25px;
+  color: #2b5e3c;
+}
+
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin: 10px 0 5px;
+  font-weight: bold;
+  text-align: left;
+}
+
+input {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+button {
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: #2b5e3c;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #214528;
+}
+
+
+p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+a {
+  color: #015785;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+@media (max-width: 500px) {
+  .login-container, .signup-container {
+    margin: 50px 20px;
+    padding: 20px;
+  }
+} 
